@@ -24,6 +24,19 @@ nav{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:re
 nav button{background:none;border:0;color:var(--mut);font-size:11px;font-weight:600;padding:6px 0;border-radius:12px}
 nav button span{display:block;font-size:22px;margin-bottom:2px}
 nav button.on{color:#111;background:var(--acc)}
+nav button{position:relative}
+nav button.pend::after{content:'';position:absolute;top:4px;left:calc(50% + 10px);width:9px;height:9px;border-radius:50%;background:var(--bad)}
+.qq{font-size:16px;font-weight:600;margin:12px 0 8px;line-height:1.35}
+.qa{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.qa button{background:none;border:0;color:var(--acc);font-size:15px;padding:4px 8px}
+.res-line{font-size:16px;line-height:1.5;padding:5px 0}
+.card.ok{border-color:#2a6b47;background:#12301f}
+.card.mid{border-color:#7a5216;background:#33240f}
+.card.bad{border-color:#7a2a2a;background:#341515}
+.blq{display:grid;grid-template-columns:1fr auto 1fr auto auto;gap:6px;align-items:center;margin-bottom:6px}
+.blq input{font-size:18px;padding:10px 6px;text-align:center}
+.blq span{color:var(--mut);font-weight:700;white-space:nowrap}
+.blq button{background:none;border:0;color:var(--bad);font-size:16px;padding:6px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
 .card h2{font-size:16px;margin:0 0 10px}
 label{display:block;font-size:13px;color:var(--mut);margin-bottom:4px}
@@ -104,12 +117,10 @@ th{color:var(--mut);font-weight:600;font-size:12px}
   </div>
   <div class="card">
     <h2>📦 Lo que me dejaron</h2>
-    <div class="mut mb">Normalmente son 10 cajas llenas de cada uno, así que ya está puesto. Si hay cajas incompletas o vacías: en <b>Sueltas llenas</b> suma las botellas llenas de esas cajas, y en <b>Cajas en total</b> cuenta todas las cajas (llenas, incompletas y vacías).</div>
-    <label>🍺 Cerveza</label>
-    <div class="g3 mb"><div><label>Cajas llenas</label><input type="text" inputmode="numeric" autocomplete="off" data-k="n.ini.cerv.c"></div><div><label>+ Sueltas llenas</label><input type="text" inputmode="numeric" autocomplete="off" data-k="n.ini.cerv.s"></div><div><label>Cajas en total</label><input type="text" inputmode="numeric" autocomplete="off" data-k="n.ini.cerv.t"></div></div>
-    <label>🥤 Gaseosa</label>
-    <div class="g3"><div><label>Cajas llenas</label><input type="text" inputmode="numeric" autocomplete="off" data-k="n.ini.gas.c"></div><div><label>+ Sueltas llenas</label><input type="text" inputmode="numeric" autocomplete="off" data-k="n.ini.gas.s"></div><div><label>Cajas en total</label><input type="text" inputmode="numeric" autocomplete="off" data-k="n.ini.gas.t"></div></div>
-    <div class="mut" id="iniRes" style="margin-top:10px"></div>
+    <div class="mut">Para contar rápido: primero aparta las cajas llenas y junta en una caja todas las botellas llenas sueltas.</div>
+    <div id="guia-cerv"></div>
+    <div id="guia-gas" style="margin-top:6px"></div>
+    <div class="mut" id="iniRes" style="margin-top:12px"></div>
   </div>
   <div class="card">
     <h2>💰 Mi plata antes de empezar</h2>
@@ -124,11 +135,24 @@ th{color:var(--mut);font-weight:600;font-size:12px}
 <section id="v-cena" class="hide">
   <div class="card">
     <h2>🍗 Gaseosas para la cena</h2>
-    <div class="g2 mb"><div><label>Personas</label><input type="text" inputmode="numeric" autocomplete="off" data-k="n.cena.p" placeholder="178"></div><div><label>Adicionales</label><input type="text" inputmode="numeric" autocomplete="off" data-k="n.cena.a" placeholder="0"></div></div>
+    <div class="g2 mb"><div><label>Personas (total)</label><input type="text" inputmode="numeric" autocomplete="off" data-k="n.cena.p" placeholder="178"></div><div><label>Adicionales del día</label><input type="text" inputmode="numeric" autocomplete="off" data-k="n.cena.a" placeholder="0"></div></div>
     <label>¿De dónde salió el número?</label>
     <div class="seg" data-seg="n.cena.f"><button data-v="propio">Yo / coordinadora</button><button data-v="dado">Me lo dijeron</button></div>
   </div>
   <div class="card" id="cenaRes"></div>
+  <div class="card" id="reservaRes"></div>
+  <details class="card" id="conteoBox"><summary><span>🧮 Contar ahora</span><span class="mut" style="font-weight:600">opcional</span></summary>
+    <div class="mut mb">Cuenta las gaseosas llenas que te quedan, frías y calientes.</div>
+    <label>Cajas llenas sin abrir (× 24)</label>
+    <input type="text" inputmode="numeric" autocomplete="off" data-k="n.conteo.cajas" placeholder="0" style="margin-bottom:12px">
+    <label>Congelador por bloques: filas × columnas</label>
+    <div id="conteoBloques"></div>
+    <button class="btn g" style="margin-top:4px" onclick="bloqueAdd()">➕ Otro bloque</button>
+    <label style="margin-top:12px">Botellas sueltas (fuera de los bloques)</label>
+    <input type="text" inputmode="numeric" autocomplete="off" data-k="n.conteo.sueltas" placeholder="0">
+    <div id="conteoRes" style="margin-top:12px"></div>
+    <button class="btn r" onclick="confirmar(this,conteoReset)">🧹 Borrar conteo</button>
+  </details>
 </section>
 
 <!-- ============ VUELTO ============ -->
@@ -171,6 +195,9 @@ th{color:var(--mut);font-weight:600;font-size:12px}
   </div>
   <details class="card" id="movBox-n"><summary id="movSum-n"></summary><div id="movBody-n"></div></details>
   <div class="card">
+    <div class="prod" style="margin-bottom:0"><div class="nm">🎁 ¿Regalaste cerveza hoy?<small>Cervezas de cortesía (no se cobran)</small></div><button onclick="cortAdd('n',-1)">−</button><div class="q" id="cort-n">0</div><button class="p" onclick="cortAdd('n',1)">+</button></div>
+  </div>
+  <div class="card">
     <h2>💰 La plata al final</h2>
     <div class="g2"><div><label>📱 Saldo de Yape ahora</label><input type="text" inputmode="decimal" autocomplete="off" data-k="n.fin.yape" placeholder="S/"></div><div><label>💵 Efectivo en mano (todo)</label><input type="text" inputmode="decimal" autocomplete="off" data-k="n.fin.efe" placeholder="S/"></div></div>
   </div>
@@ -211,6 +238,9 @@ th{color:var(--mut);font-weight:600;font-size:12px}
     <div class="g2 mb"><div><label>Cajas llenas</label><input type="text" inputmode="numeric" autocomplete="off" data-k="a.fin.cerv.c"></div><div><label>+ Botellas llenas sueltas</label><input type="text" inputmode="numeric" autocomplete="off" data-k="a.fin.cerv.s"></div></div>
     <label>🥤 Gaseosa</label>
     <div class="g2"><div><label>Cajas llenas</label><input type="text" inputmode="numeric" autocomplete="off" data-k="a.fin.gas.c"></div><div><label>+ Botellas llenas sueltas</label><input type="text" inputmode="numeric" autocomplete="off" data-k="a.fin.gas.s"></div></div>
+  </div>
+  <div class="card">
+    <div class="prod" style="margin-bottom:0"><div class="nm">🎁 Cervezas de cortesía<small>Solo las que viste o autorizaste</small></div><button onclick="cortAdd('a',-1)">−</button><div class="q" id="cort-a">0</div><button class="p" onclick="cortAdd('a',1)">+</button></div>
   </div>
   <div class="card">
     <h2>💵 Lo que me entregó</h2>
@@ -264,14 +294,20 @@ const hoy=()=>ymd(new Date());
 const jornada=()=>ymd(new Date(Date.now()-8*3600e3));
 const box=(c,s)=>({c:c,s:s});
 const boxT=(c,s,t)=>({c:c,s:s,t:t});
-const blankNoche=()=>({fecha:jornada(),ini:{cerv:boxT(10,0,10),gas:boxT(10,0,10),yape:'',sencillo:''},cena:{p:'',a:'',f:'propio'},fin:{cerv:box('',''),gas:box('',''),agua:'',yape:'',efe:''},mov:[]});
-const blankAudit=()=>({nombre:'',ini:{cerv:box(10,0),gas:box(10,0)},cena:{p:'',a:'',f:'propio'},fin:{cerv:box('',''),gas:box('','')},entregado:'',mov:[]});
+const iniP=()=>({c:10,s:0,t:10,chk:'',paso:1,q3:'',q4:'',sin:''});
+const conteoVacio=()=>({cajas:'',bloques:[{f:'',c:''}],sueltas:''});
+const blankNoche=()=>({fecha:jornada(),ini:{cerv:iniP(),gas:iniP(),yape:'',sencillo:''},cena:{p:'',a:'',f:'propio',servida:false},fin:{cerv:box('',''),gas:box('',''),agua:'',yape:'',efe:''},mov:[],cortC:0,conteo:conteoVacio()});
+const blankAudit=()=>({nombre:'',ini:{cerv:box(10,0),gas:box(10,0)},cena:{p:'',a:'',f:'propio'},fin:{cerv:box('',''),gas:box('','')},entregado:'',mov:[],cortC:0});
 const DEF_CFG={pC:10,pG:3,verde:20,rojo:50};
 const CAJA_C=12,CAJA_G=24; /* una caja nunca cambia */
 let S={cfg:{...DEF_CFG},n:blankNoche(),a:blankAudit(),hist:[],vista:'vuelto',nDirty:false,v:null};
 try{const g=JSON.parse(localStorage.getItem(KEY)||'null');if(g){S=Object.assign(S,g);S.cfg=Object.assign({...DEF_CFG},g.cfg||{});}}catch(e){}
 /* migraciones de versiones anteriores */
-try{['cerv','gas'].forEach(k=>{if(S.n.ini[k].t===undefined)S.n.ini[k].t=10});if(!Array.isArray(S.n.mov))S.n.mov=[];if(!Array.isArray(S.a.mov))S.a.mov=[]}catch(e){}
+try{['cerv','gas'].forEach(k=>{const x=S.n.ini[k];if(x.t===undefined)x.t=10;['chk','q3','q4','sin'].forEach(f=>{if(x[f]===undefined)x[f]=''});if(!x.paso)x.paso=1});
+  if(!Array.isArray(S.n.mov))S.n.mov=[];if(!Array.isArray(S.a.mov))S.a.mov=[];
+  if(S.n.cortC===undefined)S.n.cortC=0;if(S.a.cortC===undefined)S.a.cortC=0;
+  delete S.n.cena.col;if(S.n.cena.servida===undefined)S.n.cena.servida=false;
+  if(!S.n.conteo||!Array.isArray(S.n.conteo.bloques)||!S.n.conteo.bloques.length)S.n.conteo=conteoVacio()}catch(e){}
 try{if((S.cfgV||0)<2){S.cfg.verde=20;S.cfg.rojo=50;delete S.cfg.cajaC;delete S.cfg.cajaG;S.cfgV=2}}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
@@ -371,10 +407,104 @@ function movAdd(base){const m=MF[base],n=Math.round(N(m.k));
   if(base==='n')S.nDirty=true;save();render();toast('Anotado')}
 function movDel(base,i){S[base].mov.splice(i,1);if(base==='n')S.nDirty=true;save();render()}
 
+/* ---- Inicio guiado: preguntas de sí / no ---- */
+const CAJA={cerv:CAJA_C,gas:CAJA_G},EMO={cerv:'🍺',gas:'🥤'};
+const cap=t=>t.charAt(0).toUpperCase()+t.slice(1);
+function notaIni(p){const x=S.n.ini[p];if(x.chk!=='raro')return'';const caja=CAJA[p],k=N(x.t)-N(x.c);if(k<=0)return'';
+  const s=N(x.s),sin=N(x.sin),v=Math.max(0,k*caja-s-sin),parts=[];
+  if(s)parts.push(llTxt(s,'llena','llenas'));if(v)parts.push(llTxt(v,'vacía','vacías'));if(sin)parts.push(sin+' sin botella');
+  const det=parts.length>1?parts.slice(0,-1).join(', ')+' y '+parts[parts.length-1]:(parts[0]||'');
+  return`📝 ${k===1?'1 caja de '+PN[p]+' vino incompleta':k+' cajas de '+PN[p]+' vinieron incompletas'} desde la tarde${det?' ('+det+')':''}`}
+function guiaRender(p,focus){
+  const x=S.n.ini[p],caja=CAJA[p],nm=PN[p],el=$('guia-'+p);if(!el)return;
+  const titulo=`<div class="qq">${EMO[p]} ${cap(nm)}</div>`;
+  if(x.chk===''){
+    el.innerHTML=titulo+`<div class="mut mb">¿Las 10 cajas de ${nm} están llenas?</div><div class="seg"><button onclick="guiaOk('${p}')">✅ Sí, todas</button><button onclick="guiaRaro('${p}')">⚠️ No, hay cajas raras</button></div>`;return}
+  if(x.chk==='ok'){
+    el.innerHTML=titulo+`<div class="qa"><span>✅ ${N(x.t)} cajas llenas = <b>${bot(x,caja)}</b> ${nm}s</span><button onclick="guiaReset('${p}')">cambiar</button></div>`;return}
+  const k=N(x.t)-N(x.c),L=[];
+  const line=(txt,paso)=>`<div class="qa"><span>${txt}</span><button onclick="guiaEdit('${p}',${paso})">✎ editar</button></div>`;
+  if(x.paso>1)L.push(line(`Cajas en total: <b>${N(x.t)}</b>`,1));
+  if(x.paso>2)L.push(line(`Completamente llenas: <b>${N(x.c)}</b>`,2));
+  if(x.paso>3&&k>0)L.push(line(`Botellas llenas en las otras: <b>${N(x.s)||'ninguna'}</b>`,3));
+  if(x.paso>4&&k>0)L.push(line(`Espacios sin botella: <b>${N(x.sin)||'ninguno'}</b>`,4));
+  const inp=(f,ph)=>`<input type="text" inputmode="numeric" autocomplete="off" value="${esc(x[f]??'')}" placeholder="${ph}" oninput="guiaSet('${p}','${f}',this.value)">`;
+  const next=`<button class="btn" onclick="guiaNext('${p}')">Siguiente →</button>`;
+  const yn=q=>`<div class="seg"><button class="${x[q]==='si'?'on':''}" onclick="guiaYN('${p}','${q}','si')">Sí</button><button class="${x[q]==='no'?'on':''}" onclick="guiaYN('${p}','${q}','no')">No</button></div>`;
+  let q='';
+  if(x.paso===1)q=`<div class="qq">¿Cuántas cajas de ${nm} hay en total?</div><div class="mut mb">Llenas, incompletas y vacías.</div>${inp('t','10')}${next}`;
+  else if(x.paso===2)q=`<div class="qq">¿Cuántas están completamente llenas?</div>${inp('c','')}${next}`;
+  else if(x.paso===3){q=`<div class="qq">¿${k===1?'La otra caja tiene':'Las otras '+k+' cajas tienen'} alguna botella llena?</div>${yn('q3')}`;
+    if(x.q3==='si')q+=`<div class="qq">¿Cuántas botellas llenas hay entre ${k===1?'esa caja':'esas cajas'}?</div>${inp('s','')}${next}`}
+  else if(x.paso===4){q=`<div class="qq">¿Les falta alguna botella? <span class="mut">(espacios sin botella)</span></div>${yn('q4')}`;
+    if(x.q4==='si')q+=`<div class="qq">¿Cuántos espacios sin botella?</div>${inp('sin','')}${next}`}
+  else{q=`<div class="qq">= <span style="color:var(--acc)">${bot(x,caja)} ${nm}s</span> para vender</div>`;
+    const nota=notaIni(p);if(nota)q+=`<div class="warn">Irá en tu reporte:<br>${esc(nota)}</div>`}
+  el.innerHTML=titulo+L.join('')+q;
+  if(focus){const i=el.querySelector('input');if(i){try{i.focus();i.select()}catch(e){}}}
+}
+function iniResRender(){$('iniRes').innerHTML=`En total para vender: 🍺 <b>${bot(S.n.ini.cerv,CAJA_C)}</b> cervezas · 🥤 <b>${bot(S.n.ini.gas,CAJA_G)}</b> gaseosas.`}
+function guiaSet(p,f,v){S.n.ini[p][f]=v;S.nDirty=true;save()}
+function guiaOk(p){Object.assign(S.n.ini[p],{chk:'ok',c:10,s:0,t:10,sin:'',q3:'',q4:'',paso:1});S.nDirty=true;save();guiaRender(p);render()}
+function guiaRaro(p){const x=S.n.ini[p];Object.assign(x,{chk:'raro',paso:1,q3:'',q4:''});if(x.t===''||x.t===undefined)x.t=10;S.nDirty=true;save();guiaRender(p,true);render()}
+function guiaReset(p){Object.assign(S.n.ini[p],{chk:'',paso:1});save();guiaRender(p);render()}
+function guiaEdit(p,paso){S.n.ini[p].paso=paso;save();guiaRender(p,true);render()}
+function guiaYN(p,q,v){const x=S.n.ini[p];x[q]=v;
+  if(v==='no'){if(q==='q3'){x.s=0;x.paso=4}else{x.sin=0;x.paso=5}}
+  S.nDirty=true;save();guiaRender(p,true);render()}
+function guiaNext(p){const x=S.n.ini[p],caja=CAJA[p],ent=v=>{const n=P(v);return isNaN(n)?NaN:Math.round(n)};
+  if(x.paso===1){const t=ent(x.t);if(!(t>=1)){toast('Pon cuántas cajas hay');return}x.t=t;x.paso=2}
+  else if(x.paso===2){const c=ent(x.c);if(!(c>=0)){toast('Pon cuántas cajas están llenas');return}if(c>N(x.t)){toast('No puede haber más llenas que cajas');return}x.c=c;
+    if(c===N(x.t)){x.s=0;x.sin=0;x.q3='no';x.q4='no';x.paso=5}else x.paso=3}
+  else if(x.paso===3){const s=ent(x.s),max=(N(x.t)-N(x.c))*caja;if(!(s>=1)){toast('Pon cuántas botellas llenas');return}if(s>max){toast('En '+pl(N(x.t)-N(x.c),'caja','cajas')+' caben solo '+max);return}x.s=s;x.paso=4}
+  else if(x.paso===4){const sn=ent(x.sin),max=(N(x.t)-N(x.c))*caja-N(x.s);if(!(sn>=1)){toast('Pon cuántos espacios');return}if(sn>max){toast('No cuadra: solo quedan '+max+' espacios');return}x.sin=sn;x.paso=5}
+  S.nDirty=true;save();guiaRender(p,true);render()}
+
+/* ---- reserva de gaseosas para la cena ---- */
+function cajasTxt(b){const{c,s}=partir(Math.max(0,b),CAJA_G);return c&&s?`${pl(c,'caja','cajas')} + ${pl(s,'botella','botellas')}`:c?pl(c,'caja','cajas'):pl(s,'botella','botellas')}
+function reservaCalc(){const n=S.n,G=bot(n.ini.gas,CAJA_G)+movNet(n.mov,'gas')*CAJA_G,base=cenaBot(n.cena),R=base;return{G,base,R,V:G-R}}
+function reservaRender(){
+  const el=$('reservaRes'),n=S.n,r=reservaCalc();el.className='card';
+  if(n.cena.servida){el.innerHTML=`<div class="res-line">🍗 <b>La cena ya se sirvió.</b> Se liberó la reserva: puedes vender todo lo que queda.</div><button class="btn g" onclick="cenaServida(false)">Deshacer</button>`;return}
+  let h='<h2>🔒 Reserva para la cena</h2>';
+  if(!r.base){el.innerHTML=h+'<div class="mut">Pon el número de personas para saber cuántas gaseosas puedes vender antes de la cena.</div>';return}
+  h+=`<div class="res-line">🔒 Guarda <b>${r.R}</b> para la cena (${cajasTxt(r.R)})</div>`;
+  if(r.V>0){h+=`<div class="res-line">✅ Puedes vender <b>${r.V}</b> gaseosas antes de la cena (${cajasTxt(r.V)})</div><div class="res-line">🛑 Deja de vender gaseosa cuando te queden <b>${r.R}</b> llenas (${cajasTxt(r.R)}), contando frías y calientes.</div>`;el.classList.add(r.V<CAJA_G?'mid':'ok')}
+  else if(r.V===0){h+=`<div class="res-line">🛑 <b>No vendas gaseosa antes de la cena:</b> todas son para la cena.</div>`;el.classList.add('mid')}
+  else{h+=`<div class="res-line">🛑 <b>No alcanza:</b> te faltan <b>${-r.V}</b> gaseosas para la cena. No vendas gaseosa y pide a otro piso ya.</div>`;el.classList.add('bad')}
+  h+=`<div class="mut" style="margin-top:6px">Empezaste con ${r.G} gaseosas llenas${movNet(n.mov,'gas')?' (contando cajas movidas)':''}.</div>`;
+  h+=`<div class="mut" style="margin-top:4px">Antes de la cena, pregúntale a la coordinadora por los adicionales del día y súmalos arriba.</div>`;
+  h+=`<button class="btn g" onclick="cenaServida(true)">🍗 Ya se sirvió la cena</button>`;
+  el.innerHTML=h;
+}
+function cenaServida(v){S.n.cena.servida=v;S.nDirty=true;save();render()}
+/* ---- contar ahora: cajas + bloques del congelador + sueltas ---- */
+function bloquesRender(){const bl=S.n.conteo.bloques;
+  $('conteoBloques').innerHTML=bl.map((b,i)=>`<div class="blq"><input type="text" inputmode="numeric" autocomplete="off" data-k="n.conteo.bloques.${i}.f" placeholder="filas"><span>×</span><input type="text" inputmode="numeric" autocomplete="off" data-k="n.conteo.bloques.${i}.c" placeholder="columnas"><span id="blqr${i}">= 0</span><button onclick="bloqueDel(${i})" aria-label="Quitar bloque">✕</button></div>`).join('');
+  bindAll()}
+function bloqueAdd(){S.n.conteo.bloques.push({f:'',c:''});save();bloquesRender();render();const ins=$('conteoBloques').querySelectorAll('input');if(ins.length>1)try{ins[ins.length-2].focus()}catch(e){}}
+function bloqueDel(i){S.n.conteo.bloques.splice(i,1);if(!S.n.conteo.bloques.length)S.n.conteo.bloques.push({f:'',c:''});save();bloquesRender();render()}
+function conteoReset(){S.n.conteo=conteoVacio();save();bloquesRender();render()}
+function conteoRender(){
+  const ct=S.n.conteo,bl=ct.bloques||[],r=reservaCalc();let sumB=0;
+  bl.forEach((b,i)=>{const v=Math.round(N(b.f))*Math.round(N(b.c));sumB+=v;const e=$('blqr'+i);if(e)e.textContent='= '+v});
+  const cj=Math.round(N(ct.cajas)),su=Math.round(N(ct.sueltas)),tot=cj*CAJA_G+sumB+su;
+  if(ct.cajas===''&&ct.sueltas===''&&bl.every(b=>b.f===''&&b.c==='')){$('conteoRes').innerHTML='';return}
+  const parts=[];if(cj)parts.push(`${cj} × 24 = ${cj*CAJA_G}`);if(sumB)parts.push(`bloques ${sumB}`);if(su)parts.push(`sueltas ${su}`);
+  let h=`<div class="mut">${parts.join(' + ')||'0'}</div><div class="res-line">Te quedan <b>${tot}</b> gaseosas llenas.</div>`;
+  if(!S.n.cena.servida&&r.base){const d=tot-r.R,box=(c,t1,t2)=>`<div class="light ${c}" style="padding:12px;margin:6px 0 0"><div><div class="t1" style="font-size:18px">${t1}</div><div class="t2">${t2}</div></div></div>`;
+    if(d>0)h+=box('verde',`✅ Puedes vender ${d} más`,`${cajasTxt(d)} antes de la cena`);
+    else if(d===0)h+=box('naranja','🛑 Ya no vendas gaseosa','Lo que queda es justo para la cena.');
+    else h+=box('rojo',`🛑 Te faltan ${-d} para la cena`,'No vendas más gaseosa y pide a otro piso ya.')}
+  $('conteoRes').innerHTML=h;
+}
+/* ---- cortesías de cerveza ---- */
+function cortAdd(base,d){S[base].cortC=Math.max(0,Math.round(N(S[base].cortC))+d);if(base==='n')S.nDirty=true;save();render()}
+
 /* ---- núcleo de auditoría: sirve para mí y para otros ---- */
-function auditar(ini,cena,fin,entregado,mov){
+function auditar(ini,cena,fin,entregado,mov,cort){
   const C=cfg(),cc=C.cajaC,cg=C.cajaG,r={};
-  r.cIni=bot(ini.cerv,cc);r.cMov=movNet(mov,'cerv')*cc;r.cFin=bot(fin.cerv,cc);r.cVen=r.cIni+r.cMov-r.cFin;r.cPlata=r.cVen*N(C.pC);
+  r.cIni=bot(ini.cerv,cc);r.cMov=movNet(mov,'cerv')*cc;r.cFin=bot(fin.cerv,cc);r.cCort=Math.max(0,Math.round(N(cort)));r.cVen=r.cIni+r.cMov-r.cFin-r.cCort;r.cPlata=r.cVen*N(C.pC);
   r.gIni=bot(ini.gas,cg);r.gMov=movNet(mov,'gas')*cg;r.gFin=bot(fin.gas,cg);r.gCena=cenaBot(cena);r.gVen=r.gIni+r.gMov-r.gCena-r.gFin;r.gPlata=r.gVen*N(C.pG);
   r.min=r2(r.cPlata+r.gPlata);r.ent=r2(N(entregado));r.dif=r2(r.ent-r.min);
   r.color=r.dif>=-N(C.verde)?'verde':(r.dif>=-N(C.rojo)?'naranja':'rojo');
@@ -388,7 +518,7 @@ function stepsAudit(r,quien){
   const C=cfg(),L=[];
   const ci=r.cMov?`${r.cIni}${movTxt(r.cMov)}${r.cIni+r.cMov}`:`${r.cIni}`;
   const gi=r.gMov?`${r.gIni}${movTxt(r.gMov)}${r.gIni+r.gMov}`:`${r.gIni}`;
-  L.push(`🍺 <b>Cerveza:</b> había ${ci} botellas y quedaron ${r.cFin}. Se vendieron <b>${r.cVen}</b> × ${sol(N(C.pC))} = <b>${sol(r.cPlata)}</b>`);
+  L.push(`🍺 <b>Cerveza:</b> había ${ci} botellas y quedaron ${r.cFin}${r.cCort?`; ${r.cCort} fueron de cortesía`:''}. Se vendieron <b>${r.cVen}</b> × ${sol(N(C.pC))} = <b>${sol(r.cPlata)}</b>`);
   L.push(`🥤 <b>Gaseosa:</b> había ${gi}, se abrieron ${r.gCena} gratis en la cena y quedaron ${r.gFin}. Se vendieron <b>${r.gVen}</b> × ${sol(N(C.pG))} = <b>${sol(r.gPlata)}</b>`);
   L.push(`📌 <b>Mínimo que ${quien} entregar:</b> ${sol(r.cPlata)} + ${sol(r.gPlata)} = <b>${sol(r.min)}</b>`);
   if(r.dif>=0)L.push(`💵 <b>Entregó ${sol(r.ent)}</b>: sobran <b>${sol(r.dif)}</b> por encima del mínimo (eso sería agua, Sporade u otros de ${sol(N(C.pG))}).`);
@@ -406,13 +536,14 @@ function lightHTML(r,quien){
   let h=`<div class="light ${r.color}"><div class="dot"></div><div><div class="t1">${T[0]}</div><div class="t2">${T[1]}</div><div class="t2" style="margin-top:6px;font-size:15px;color:#fff">${seguro}</div></div></div>`;
   h+=`<div class="mut" style="margin:-4px 2px 10px">Criterio: 🟢 falta hasta ${sol(C.verde)} · 🟠 de ${sol(C.verde)} a ${sol(C.rojo)} · 🔴 más de ${sol(C.rojo)}</div>`;
   if(r.fuente==='dado')h+=`<div class="warn">⚠️ El número de la cena te lo dio ${quien==='yo'?'otra persona':'el vendedor'}. Cada persona de más que diga esconde ${sol(C.pG)} y el semáforo no lo ve.</div>`;
+  if(quien!=='yo'&&r.cCort>0)h+=`<div class="warn">⚠️ Pusiste ${pl(r.cCort,'cerveza','cervezas')} de cortesía: cada una le baja el mínimo ${sol(C.pC)}. Cuéntalas solo si las viste o las autorizaste.</div>`;
   if(r.neg)h+=`<div class="warn">⚠️ Sale un número negativo de botellas vendidas. Revisa el conteo o el número de la cena.</div>`;
   return h;
 }
 
 /* ================= aviso de noche vieja ================= */
 let bannerOff=false;
-function hasData(){const n=S.n;return[n.fin.cerv.c,n.fin.gas.c,n.fin.yape,n.fin.efe,n.cena.p,n.ini.yape,n.ini.sencillo].some(v=>v!==''&&v!==undefined&&v!==null)||(n.mov||[]).length>0}
+function hasData(){const n=S.n;return[n.fin.cerv.c,n.fin.gas.c,n.fin.yape,n.fin.efe,n.cena.p,n.ini.yape,n.ini.sencillo].some(v=>v!==''&&v!==undefined&&v!==null)||(n.mov||[]).length>0||N(n.cortC)>0}
 function isSaved(){return!S.nDirty&&S.hist.some(h=>h.id==='n-'+S.n.fecha)}
 function bannerRender(){
   const el=$('banner'),f=S.n.fecha;
@@ -424,18 +555,19 @@ function bannerRender(){
   h+=`<button class="btn g" onclick="bannerOff=true;bannerRender()">Seguir con esa noche</button></div>`;
   el.innerHTML=h;
 }
-function resetNoche(){S.n=blankNoche();S.nDirty=false;bannerOff=false;save();bindAll();render();toast('Noche nueva lista')}
+function resetNoche(){S.n=blankNoche();S.nDirty=false;bannerOff=false;save();bloquesRender();render();toast('Noche nueva lista')}
 function nuevaNoche(btn){confirmar(btn,resetNoche,hasData()&&!isSaved()?'⚠️ No está guardada: toca otra vez para borrarla':'Toca otra vez para confirmar')}
 
 /* ================= vistas ================= */
 function render(){
   bannerRender();
   const v=S.vista,C=cfg();
+  const nb=document.querySelector('nav button[data-v="ini"]');if(nb)nb.classList.toggle('pend',['cerv','gas'].some(p=>S.n.ini[p].chk===''));
   if(v==='ini'){
-    const cc=C.cajaC,cg=C.cajaG,c=bot(S.n.ini.cerv,cc),g=bot(S.n.ini.gas,cg);
-    $('iniRes').innerHTML=`En total: 🍺 <b>${c}</b> cervezas · 🥤 <b>${g}</b> gaseosas.`;
+    iniResRender();
+    const ae=document.activeElement;if(!(ae&&ae.closest&&ae.closest('[id^="guia-"]'))){guiaRender('cerv');guiaRender('gas')}
   }
-  if(v==='cena')cenaRender();
+  if(v==='cena'){cenaRender();reservaRender();conteoRender()}
   if(v==='vuelto')vRender();
   if(v==='cierre')cierreRender();
   if(v==='aud')audRender();
@@ -491,9 +623,11 @@ function cierreCalc(){
   const n=S.n,C=cfg(),mov=n.mov||[];
   const yape=r2(N(n.fin.yape)-N(n.ini.yape)),efe=r2(N(n.fin.efe)-N(n.ini.sencillo)),tot=r2(yape+efe);
   const kc=cajasReporte(n.ini.cerv,n.fin.cerv,C.cajaC,movNet(mov,'cerv')),kg=cajasReporte(n.ini.gas,n.fin.gas,C.cajaG,movNet(mov,'gas'));
-  const r=auditar(n.ini,n.cena,n.fin,tot,mov);
+  const r=auditar(n.ini,n.cena,n.fin,tot,mov,n.cortC);
   let rep=`📋 Reporte – ${fechaTxt(n.fecha)}\n🥤 Gaseosa: ${llTxt(kg.llenas,'llena','llenas')} / ${llTxt(kg.vacias,'vacía','vacías')}\n🍺 Cerveza: ${llTxt(kc.llenas,'llena','llenas')} / ${llTxt(kc.vacias,'vacía','vacías')}\n`;
+  ['gas','cerv'].forEach(p=>{const t=notaIni(p);if(t)rep+=t+'\n'});
   mov.forEach(x=>rep+='↔️ '+movLinea(x)+'\n');
+  if(N(n.cortC)>0)rep+=`🎁 ${pl(N(n.cortC),'cerveza','cervezas')} de cortesía\n`;
   if(n.fin.agua==='si')rep+='💧 Agua: sí hay\n';if(n.fin.agua==='no')rep+='💧 Agua: no hay\n';
   rep+=`💵 Efectivo: ${sol(efe)}\n📱 Yape: ${sol(yape)}\n✅ Total: ${sol(tot)}`;
   return{yape,efe,tot,kc,kg,r,rep};
@@ -513,7 +647,7 @@ function cierreSteps(x){
 }
 function cierreRender(){
   const n=S.n,x=cierreCalc();
-  movRender('n');
+  movRender('n');$('cort-n').textContent=N(S.n.cortC);
   $('cierreSteps').innerHTML=cierreSteps(x).map(l=>'<li>'+l+'</li>').join('');
   const lleno=n.fin.cerv.c!==''&&n.fin.gas.c!==''&&(n.fin.yape!==''||n.fin.efe!=='');
   $('cierreLight').innerHTML=lleno?`<div class="card"><h2>🧾 Mi propio control</h2>${lightHTML(x.r,'yo')}<ul class="steps">${stepsAudit(x.r,'debes').map(l=>'<li>'+l+'</li>').join('')}</ul></div>`:'';
@@ -534,13 +668,13 @@ function copiarMiNoche(){
   const n=S.n,x=cierreCalc();
   S.a.ini={cerv:{c:n.ini.cerv.c,s:n.ini.cerv.s},gas:{c:n.ini.gas.c,s:n.ini.gas.s}};
   S.a.cena=clone(n.cena);S.a.fin={cerv:clone(n.fin.cerv),gas:clone(n.fin.gas)};
-  S.a.mov=clone(n.mov||[]);S.a.entregado=String(x.tot);
+  S.a.mov=clone(n.mov||[]);S.a.cortC=N(n.cortC);S.a.entregado=String(x.tot);
   const box=$('movBox-a');if(box)delete box.dataset.seen;
   save();bindAll();render();toast('Copiados todos tus datos: cambia lo que sea distinto en su barra');
 }
 function audRender(){
-  const a=S.a,r=auditar(a.ini,a.cena,a.fin,a.entregado,a.mov);
-  movRender('a');
+  const a=S.a,r=auditar(a.ini,a.cena,a.fin,a.entregado,a.mov,a.cortC);
+  movRender('a');$('cort-a').textContent=N(a.cortC);
   const listo=a.entregado!==''&&a.fin.cerv.c!==''&&a.fin.gas.c!=='';
   $('audLight').innerHTML=listo?lightHTML(r,'él'):'<div class="card mut">Llena lo que quedó y lo que te entregó: el semáforo aparece solo.</div>';
   $('audSteps').innerHTML=stepsAudit(r,'debe').map(l=>'<li>'+l+'</li>').join('');
@@ -548,7 +682,7 @@ function audRender(){
 /* nombres: "Juan", "juan " y "JUÁN" son la misma persona */
 const normName=t=>String(t||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/\s+/g,' ').trim();
 function guardarAudit(){
-  const a=clone(S.a),r=auditar(a.ini,a.cena,a.fin,a.entregado,a.mov);
+  const a=clone(S.a),r=auditar(a.ini,a.cena,a.fin,a.entregado,a.mov,a.cortC);
   const nombre=(a.nombre||'').replace(/\s+/g,' ').trim()||'Sin nombre';
   const fecha=fechaOk(S.n.fecha)?S.n.fecha:jornada();
   const id='a-'+fecha+'-'+(normName(nombre)||'sin nombre');
@@ -603,7 +737,7 @@ function impFile(inp){const f=inp.files[0];if(!f)return;const r=new FileReader()
 function impTexto(){importar($('impTxt').value)}
 
 /* ================= arranque ================= */
-bindAll();go(S.vista||'vuelto');
+bloquesRender();go(S.vista||'vuelto');
 if('serviceWorker' in navigator){try{
   const had=!!navigator.serviceWorker.controller;
   navigator.serviceWorker.register('sw.js').catch(()=>{});
