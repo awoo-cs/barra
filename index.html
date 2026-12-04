@@ -97,7 +97,30 @@ details.card[open] summary{margin-bottom:10px}
 table{width:100%;border-collapse:collapse;font-size:14px}
 td,th{padding:7px 4px;border-bottom:1px solid var(--line);text-align:left}
 th{color:var(--mut);font-weight:600;font-size:12px}
-.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 96px);background:var(--ok);color:#06140c;padding:10px 16px;border-radius:12px;font-weight:700;z-index:20;opacity:0;transition:.25s;pointer-events:none;max-width:90vw;text-align:center}
+.pbar{position:sticky;top:env(safe-area-inset-top);z-index:8;padding:0 0 8px;background:var(--bg)}
+.pbtn{display:flex;justify-content:space-between;align-items:center;width:100%;padding:14px;border-radius:14px;border:1px solid #7a5216;background:#33240f;color:#ffd08a;font-size:16px;font-weight:600}
+#plist{max-height:62vh;overflow-y:auto;-webkit-overflow-scrolling:touch;margin-top:8px;border-radius:14px}
+.pitem{background:#0c0e12;border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:8px}
+.pitem.sel{border-color:var(--acc)}
+.ptop{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:4px}
+.pid{font-size:15px;font-weight:800;color:var(--mut)}
+.pmon{font-size:22px;font-weight:800;color:var(--warn);white-space:nowrap}
+.pacts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:10px}
+.btn.sm{padding:11px 8px;font-size:14px;margin-top:0}
+.btn.o{background:var(--warn);color:#1a1000}
+.btn.ok{background:var(--ok);color:#06140c}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{padding:10px 12px;border-radius:999px;border:1px solid var(--line);background:#0c0e12;color:var(--tx);font-size:15px}
+.chip.on{background:var(--acc);color:#111;border-color:var(--acc);font-weight:700}
+.chip.saldo{border-color:#7a5216;color:#ffd08a}
+.chip.saldo.on{background:var(--warn);color:#1a1000;border-color:var(--warn)}
+.sheet-bg{position:fixed;inset:0;background:#000b;display:none;align-items:flex-end;justify-content:center;z-index:30}
+.sheet-bg.on{display:flex}
+.sheet{background:var(--card);border-radius:20px 20px 0 0;border:1px solid var(--line);padding:16px 14px calc(env(safe-area-inset-bottom) + 20px);width:100%;max-width:560px;max-height:92vh;overflow:auto}
+.sheet h2{margin:0 0 6px;font-size:17px}
+.bdg{position:absolute;top:2px;left:calc(50% + 6px);min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--warn);color:#1a1000;font-size:11px;font-style:normal;font-weight:800;line-height:18px;display:none}
+.bdg.on{display:block}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 96px);background:var(--ok);color:#06140c;padding:10px 16px;border-radius:12px;font-weight:700;z-index:20;opacity:0;transition:.25s;pointer-events:none;max-width:90vw;text-align:center;z-index:40}
 .toast.on{opacity:1}
 </style>
 </head>
@@ -157,6 +180,7 @@ th{color:var(--mut);font-weight:600;font-size:12px}
 
 <!-- ============ VUELTO ============ -->
 <section id="v-vuelto" class="hide">
+  <div class="pbar" id="pbarBox"><div id="pbar"></div><div id="plist" class="hide"></div></div>
   <div class="card">
     <div class="prod"><div class="nm">🥤 Gaseosa / Agua / Sporade<small>S/ <span class="pg"></span> c/u</small></div><button onclick="vq('g',-1)">−</button><div class="q" id="qg">0</div><button class="p" onclick="vq('g',1)">+</button></div>
     <div class="prod" style="margin-bottom:0"><div class="nm">🍺 Cerveza<small>S/ <span class="pc"></span> c/u</small></div><button onclick="vq('c',-1)">−</button><div class="q" id="qc">0</div><button class="p" onclick="vq('c',1)">+</button></div>
@@ -166,6 +190,7 @@ th{color:var(--mut);font-weight:600;font-size:12px}
       <div><div class="mut">A cobrar</div><div class="big" id="vTot">S/ 0</div></div>
       <div><div class="mut">Pagó con</div><div class="big" style="color:var(--tx)" id="vPag">S/ 0</div></div>
     </div>
+    <div id="saldoBox"></div>
     <div style="display:flex;justify-content:space-between;align-items:center;margin:8px 0"><span class="mut">Toca lo que te da (se suma):</span><button onclick="vPagoReset()" style="background:transparent;border:1px solid #5a2a2a;color:var(--bad);border-radius:10px;padding:8px 12px;font-size:14px;font-weight:700">↺ Borrar pago</button></div>
     <div class="bills">
       <button onclick="vb(10)">10</button><button onclick="vb(20)">20</button><button onclick="vb(50)">50</button>
@@ -174,11 +199,11 @@ th{color:var(--mut);font-weight:600;font-size:12px}
     </div>
   </div>
   <div class="card vu">
-    <div class="lab">VUELTO</div>
+    <div class="lab" id="vLab">VUELTO</div>
     <div class="num" id="vVu">S/ 0</div>
     <div class="mut" id="vExp" style="margin-top:6px"></div>
   </div>
-  <button class="btn" onclick="vReset()">✔️ Siguiente cliente</button>
+  <div id="vAcc"></div>
 </section>
 
 <!-- ============ CIERRE ============ -->
@@ -279,10 +304,11 @@ th{color:var(--mut);font-weight:600;font-size:12px}
 <nav>
   <button data-v="ini"><span>📦</span>Inicio</button>
   <button data-v="cena"><span>🍗</span>Cena</button>
-  <button data-v="vuelto"><span>💵</span>Vuelto</button>
+  <button data-v="vuelto"><span>💵</span>Vuelto<i class="bdg" id="bdgV"></i></button>
   <button data-v="cierre"><span>📋</span>Cierre</button>
   <button data-v="aud"><span>🕵️</span>Auditar</button>
 </nav>
+<div class="sheet-bg" id="sheetBg" onclick="if(event.target===this)cerrarSheet()"><div class="sheet" id="sheet"></div></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -300,7 +326,7 @@ const blankNoche=()=>({fecha:jornada(),ini:{cerv:iniP(),gas:iniP(),yape:'',senci
 const blankAudit=()=>({nombre:'',ini:{cerv:box(10,0),gas:box(10,0)},cena:{p:'',a:'',f:'propio'},fin:{cerv:box('',''),gas:box('','')},entregado:'',mov:[],cortC:0});
 const DEF_CFG={pC:10,pG:3,verde:20,rojo:50};
 const CAJA_C=12,CAJA_G=24; /* una caja nunca cambia */
-let S={cfg:{...DEF_CFG},n:blankNoche(),a:blankAudit(),hist:[],vista:'vuelto',nDirty:false,v:null};
+let S={cfg:{...DEF_CFG},n:blankNoche(),a:blankAudit(),hist:[],vista:'vuelto',nDirty:false,v:null,pend:[],pendNext:1};
 try{const g=JSON.parse(localStorage.getItem(KEY)||'null');if(g){S=Object.assign(S,g);S.cfg=Object.assign({...DEF_CFG},g.cfg||{});}}catch(e){}
 /* migraciones de versiones anteriores */
 try{['cerv','gas'].forEach(k=>{const x=S.n.ini[k];if(x.t===undefined)x.t=10;['chk','q3','q4','sin'].forEach(f=>{if(x[f]===undefined)x[f]=''});if(!x.paso)x.paso=1});
@@ -308,6 +334,7 @@ try{['cerv','gas'].forEach(k=>{const x=S.n.ini[k];if(x.t===undefined)x.t=10;['ch
   if(S.n.cortC===undefined)S.n.cortC=0;if(S.a.cortC===undefined)S.a.cortC=0;
   delete S.n.cena.col;if(S.n.cena.servida===undefined)S.n.cena.servida=false;
   if(!S.n.conteo||!Array.isArray(S.n.conteo.bloques)||!S.n.conteo.bloques.length)S.n.conteo=conteoVacio()}catch(e){}
+try{if(!Array.isArray(S.pend))S.pend=[];if(!(S.pendNext>0))S.pendNext=1}catch(e){}
 try{if((S.cfgV||0)<2){S.cfg.verde=20;S.cfg.rojo=50;delete S.cfg.cajaC;delete S.cfg.cajaG;S.cfgV=2}}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
@@ -555,13 +582,14 @@ function bannerRender(){
   h+=`<button class="btn g" onclick="bannerOff=true;bannerRender()">Seguir con esa noche</button></div>`;
   el.innerHTML=h;
 }
-function resetNoche(){S.n=blankNoche();S.nDirty=false;bannerOff=false;save();bloquesRender();render();toast('Noche nueva lista')}
+function resetNoche(){S.n=blankNoche();S.nDirty=false;bannerOff=false;S.pend=[];S.pendNext=1;V.saldo=null;vSave();save();bloquesRender();render();toast('Noche nueva lista')}
 function nuevaNoche(btn){confirmar(btn,resetNoche,hasData()&&!isSaved()?'⚠️ No está guardada: toca otra vez para borrarla':'Toca otra vez para confirmar')}
 
 /* ================= vistas ================= */
 function render(){
   bannerRender();
   const v=S.vista,C=cfg();
+  badgeRender();
   const nb=document.querySelector('nav button[data-v="ini"]');if(nb)nb.classList.toggle('pend',['cerv','gas'].some(p=>S.n.ini[p].chk===''));
   if(v==='ini'){
     iniResRender();
@@ -586,27 +614,104 @@ function cenaRender(){
 
 /* ---- vuelto (se guarda en el teléfono por si la app se recarga) ---- */
 const KEYV='barra_vuelto_v1';
-let V={g:0,c:0,pago:0,pasos:[]};
+let V={g:0,c:0,pago:0,pasos:[],saldo:null};
 try{Object.assign(V,JSON.parse(localStorage.getItem(KEYV)||'null')||S.v||{})}catch(e){}
-if(!Array.isArray(V.pasos))V.pasos=[];if(S.v){delete S.v;save()}
+if(!Array.isArray(V.pasos))V.pasos=[];if(V.saldo===undefined)V.saldo=null;if(S.v){delete S.v;save()}
 function vSave(){try{localStorage.setItem(KEYV,JSON.stringify(V))}catch(e){}}
 function vq(k,d){V[k]=Math.max(0,V[k]+d);vSave();vRender()}
 function vb(x){V.pago+=x;V.pasos.push(x);vSave();vRender()}
 function vUndo(){if(!V.pasos.length)return;V.pago=Math.max(0,V.pago-V.pasos.pop());vSave();vRender()}
-function vPagoReset(){V.pago=0;V.pasos=[];vSave();vRender()}
-function vReset(){V={g:0,c:0,pago:0,pasos:[]};vSave();vRender()}
+function vPagoReset(){V.pago=0;V.pasos=[];V.saldo=null;vSave();vRender()}
+function vReset(){V={g:0,c:0,pago:0,pasos:[],saldo:null};vSave();vRender()}
 function vRender(){
   const C=cfg(),pg=C.pG,pc=C.pC;
   document.querySelectorAll('.pg').forEach(e=>e.textContent=pg);document.querySelectorAll('.pc').forEach(e=>e.textContent=pc);
   $('qg').textContent=V.g;$('qc').textContent=V.c;
-  const tot=r2(V.g*pg+V.c*pc),vu=r2(V.pago-tot);
-  $('vTot').textContent=sol(tot);$('vPag').textContent=sol(V.pago);
-  $('vVu').textContent=V.pago?(vu<0?'Falta '+sol(-vu):sol(vu)):'S/ 0';$('vVu').classList.toggle('neg',vu<0);
+  const k=vCalc(),tot=k.tot,vu=k.vu;
+  $('vTot').textContent=sol(tot);$('vPag').textContent=sol(k.pago);
+  $('saldoBox').innerHTML=S.pend.length?`<div class="mut" style="margin:12px 0 6px">¿Paga con el vuelto que le debes?</div><div class="chips">${S.pend.map(x=>`<button class="chip saldo${V.saldo===x.id?' on':''}" onclick="elegirSaldo(${x.id})">#${x.id} ${tagEmo(x)}${x.nota?' '+esc(cortar(x.nota)):''} · ${sol(x.monto)}</button>`).join('')}</div>`:'';
+  $('vLab').textContent=k.p?'LE SOBRA DE SU VUELTO':'VUELTO';
+  $('vVu').textContent=k.pago?(vu<0?'Falta '+sol(-vu):sol(vu)):'S/ 0';$('vVu').classList.toggle('neg',vu<0);
   let e=[];if(V.g)e.push(`${V.g} × ${pg} = ${r2(V.g*pg)}`);if(V.c)e.push(`${V.c} × ${pc} = ${r2(V.c*pc)}`);
   let t=e.join('  ·  ');
-  if(V.pasos.length>1)t+=`<br>Pagó: ${V.pasos.join(' + ')} = ${V.pago}`;
-  if(V.pago&&tot)t+=`<br>${V.pago} − ${tot} = <b>${vu}</b>`;
+  const partes=V.pasos.map(String);if(k.p)partes.push(`su vuelto #${k.p.id} (${k.p.monto})`);
+  if(partes.length>1||k.p)t+=`<br>Pagó: ${partes.join(' + ')} = ${k.pago}`;
+  if(k.pago&&tot)t+=`<br>${k.pago} − ${tot} = <b>${vu}</b>`;
   $('vExp').innerHTML=t||'Marca lo que lleva y toca los billetes.';
+  let a='';
+  if(k.p){
+    if(!tot)a=`<div class="warn">Marca lo que lleva #${k.p.id} con los botones +.</div>`;
+    else if(vu<0)a=`<div class="warn">Su vuelto no alcanza: falta ${sol(-vu)}. Que pague la diferencia (toca el billete o moneda que te da).</div>`;
+    else if(vu===0)a=`<button class="btn ok" onclick="cerrarConSaldo()">✔ Listo: usó todo su vuelto (#${k.p.id} se cierra)</button>`;
+    else a=`<button class="btn ok" onclick="cerrarConSaldo()">✔ Le di ${sol(vu)}: cerrar #${k.p.id}</button><button class="btn o" onclick="seguirDebiendo()">📌 Le sigo debiendo ${sol(vu)}</button>`;
+    a+=`<button class="btn g" onclick="elegirSaldo(${k.p.id})">Cancelar (no usar su vuelto)</button>`;
+  }else if(k.pago&&vu>0){
+    a=`<button class="btn" onclick="vSiguiente()">✔️ Di el vuelto · siguiente</button><button class="btn o" onclick="abrirLoDebo()">📌 Lo debo (no tengo sencillo)</button>`;
+  }else{
+    if(k.pago&&vu<0)a=`<div class="warn">Falta ${sol(-vu)}: toca lo que te falta dar.</div>`;
+    a+=`<button class="btn" onclick="vSiguiente()">✔️ Siguiente cliente</button>`;
+  }
+  $('vAcc').innerHTML=a;
+  pendRender();badgeRender();
+}
+
+/* ---- vueltos pendientes (no cambian el total: lo no reclamado queda en la cuenta) ---- */
+const TAGS=['🎓 Alumno/a','👓 Lentes','👴 Canoso/a'];
+let pAbierta=false,pParte=null,sh=null;
+const horaTxt=()=>{try{return new Date().toLocaleTimeString('es-PE',{hour:'numeric',minute:'2-digit'})}catch(e){return''}};
+const prodTxt=(g,c)=>[g?g+' 🥤':'',c?c+' 🍺':''].filter(Boolean).join(' + ')||'nada';
+const tagEmo=x=>(x.tags||[]).map(t=>t.split(' ')[0]).join('');
+const cortar=t=>t.length>16?t.slice(0,15)+'…':t;
+function vCalc(){const C=cfg(),tot=r2(V.g*C.pG+V.c*C.pC);let p=V.saldo!=null?S.pend.find(x=>x.id===V.saldo):null;
+  if(!p&&V.saldo!=null){V.saldo=null;vSave()}const saldo=p?p.monto:0,pago=r2(V.pago+saldo);return{tot,p,saldo,pago,vu:r2(pago-tot)}}
+function vSiguiente(msg){vReset();if(msg)toast(msg)}
+function elegirSaldo(id){V.saldo=V.saldo===id?null:id;vSave();vRender()}
+function abrirLoDebo(){const k=vCalc();sh={monto:k.vu,tot:k.tot,pago:V.pago,g:V.g,c:V.c,tags:[],parte:0,nota:''};renderSheet();$('sheetBg').classList.add('on')}
+function cerrarSheet(){$('sheetBg').classList.remove('on');sh=null}
+function tagTog(i){const t=TAGS[i],k=sh.tags.indexOf(t);if(k>=0)sh.tags.splice(k,1);else sh.tags.push(t);renderSheet()}
+function parteAdd(x){sh.parte=x===0?0:Math.min(sh.monto,sh.parte+x);renderSheet()}
+function guardarDeuda(){if(!sh)return;const debe=r2(sh.monto-sh.parte);
+  if(debe<=0){cerrarSheet();vSiguiente('Le diste todo su vuelto: no queda nada pendiente');return}
+  const id=S.pendNext++;
+  S.pend.push({id,monto:debe,orig:sh.monto,pago:sh.pago,g:sh.g,c:sh.c,tags:sh.tags.slice(),nota:(sh.nota||'').trim(),hora:horaTxt(),notas:sh.parte?['le diste '+sol(sh.parte)+' en el momento']:[]});
+  save();cerrarSheet();vReset();toast(`📌 Guardado #${id}: le debes ${sol(debe)}`)}
+function seguirDebiendo(){const k=vCalc();if(!k.p)return;k.p.notas.push(`usó ${sol(k.saldo-k.vu)} en ${prodTxt(V.g,V.c)}`);k.p.monto=k.vu;
+  const id=k.p.id;save();vReset();toast(`#${id}: ahora le debes ${sol(k.vu)}`)}
+function cerrarConSaldo(){const k=vCalc();if(!k.p)return;const id=k.p.id;S.pend=S.pend.filter(x=>x.id!==id);save();vReset();toast(`#${id} cerrado ✔`)}
+function entregado(id){S.pend=S.pend.filter(x=>x.id!==id);if(V.saldo===id){V.saldo=null;vSave()}if(pParte===id)pParte=null;save();vRender();toast(`#${id} entregado ✔`)}
+function togParte(id){pParte=pParte===id?null:id;pendRender()}
+function darParte(id,x){const p=S.pend.find(y=>y.id===id);if(!p)return;if(x>=p.monto){entregado(id);return}
+  p.monto=r2(p.monto-x);p.notas.push('le diste '+sol(x));pParte=null;save();vRender();toast(`#${id}: ahora le debes ${sol(p.monto)}`)}
+function usarSaldo(id){V.saldo=id;V.pago=0;V.pasos=[];pAbierta=false;vSave();vRender();window.scrollTo({top:0,behavior:'smooth'});toast(`Marca lo que lleva #${id}`)}
+function togPend(){pAbierta=!pAbierta;pendRender()}
+function badgeRender(){const b=$('bdgV');if(!b)return;const n=(S.pend||[]).length;b.textContent=n;b.classList.toggle('on',n>0)}
+function pendRender(){
+  const n=S.pend.length,sum=r2(S.pend.reduce((a,x)=>a+x.monto,0)),box=$('pbarBox');
+  if(!n){box.classList.add('hide');$('pbar').innerHTML='';$('plist').innerHTML='';pAbierta=false;return}
+  box.classList.remove('hide');
+  $('pbar').innerHTML=`<button class="pbtn" onclick="togPend()"><span>🧾 <b>${n}</b> ${n===1?'vuelto pendiente':'vueltos pendientes'}</span><span><b>${sol(sum)}</b> ${pAbierta?'▴':'▾'}</span></button>`;
+  const L=$('plist');if(!pAbierta){L.classList.add('hide');L.innerHTML='';return}
+  L.classList.remove('hide');
+  L.innerHTML=S.pend.map(x=>`<div class="pitem${V.saldo===x.id?' sel':''}">
+    <div class="ptop"><span class="pid">#${x.id} ${tagEmo(x)}${x.nota?` <span style="color:var(--tx)">${esc(x.nota)}</span>`:''}</span><span class="pmon">Le debes ${sol(x.monto)}</span></div>
+    <div class="mut">${(x.tags||[]).length?esc(x.tags.map(t=>t.split(' ').slice(1).join(' ')).join(', '))+' · ':''}pagó con ${sol(x.pago)} · llevó ${prodTxt(x.g,x.c)} · ${esc(x.hora||'')}${(x.notas||[]).length?'<br>'+esc(x.notas.join(' · ')):''}</div>
+    <div class="pacts"><button class="btn sm g" onclick="usarSaldo(${x.id})">🛒 Usar para comprar</button><button class="btn sm g" onclick="togParte(${x.id})">💸 Di una parte</button><button class="btn sm ok" onclick="confirmar(this,()=>entregado(${x.id}),'¿Seguro?')">✔ Entregado</button></div>
+    ${pParte===x.id?`<div class="qq">¿Cuánto le das ahora?</div><div class="chips">${[1,2,5,10,20].map(a=>`<button class="chip" onclick="darParte(${x.id},${a})">${sol(a)}</button>`).join('')}</div>`:''}
+  </div>`).join('');
+}
+function renderSheet(){if(!sh)return;const debe=r2(sh.monto-sh.parte);
+  $('sheet').innerHTML=`<h2>📌 Vuelto pendiente #${S.pendNext}</h2>
+  <div class="mut">Llevó ${prodTxt(sh.g,sh.c)} (${sol(sh.tot)}) y pagó con ${sol(sh.pago)}.</div>
+  <div class="big" style="color:var(--warn);margin-top:6px">Le debes ${sol(debe)}</div>
+  <div class="qq">¿Cómo lo reconoces? <span class="mut">(opcional)</span></div>
+  <div class="chips">${TAGS.map((t,i)=>`<button class="chip${sh.tags.includes(t)?' on':''}" onclick="tagTog(${i})">${t}</button>`).join('')}</div>
+  <input id="nota" type="text" autocomplete="off" autocapitalize="off" enterkeyhint="done" placeholder="Escribe tu seña: camisa roja, mesa 5…" value="${esc(sh.nota)}" oninput="sh.nota=this.value" onkeydown="if(event.key==='Enter'){event.preventDefault();guardarDeuda()}" style="font-size:17px;margin-top:8px">
+  <div class="qq">¿Le diste una parte ahora? <span class="mut">(opcional, se suma)</span></div>
+  <div class="chips">${[1,2,5,10,20].map(a=>`<button class="chip" onclick="parteAdd(${a})">${sol(a)}</button>`).join('')}<button class="chip" onclick="parteAdd(0)">↺ Nada</button></div>
+  ${sh.parte?`<div class="warn">Le das ${sol(sh.parte)} ahora y le quedas debiendo ${sol(debe)}.</div>`:''}
+  <button class="btn o" onclick="guardarDeuda()">📌 Guardar #${S.pendNext}</button>
+  <button class="btn g" onclick="cerrarSheet()">Cancelar</button>
+  <div class="mut" style="margin-top:10px;text-align:center">Si quieres, dile: "usted es el ${S.pendNext}".</div>`;
 }
 
 /* ---- cierre ---- */
