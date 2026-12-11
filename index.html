@@ -17,9 +17,6 @@
 button,nav,summary,.q,.big,.num,.lab,.prod .nm{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 html,body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 body{padding:calc(env(safe-area-inset-top) + 8px) 12px calc(env(safe-area-inset-bottom) + 92px)}
-header{display:flex;justify-content:space-between;align-items:center;margin:4px 2px 12px}
-header h1{font-size:20px;margin:0}
-header button{background:var(--card);border:1px solid var(--line);color:var(--tx);border-radius:12px;padding:10px 14px;font-size:15px}
 nav{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;background:#0b0d11ee;border-top:1px solid var(--line);padding:8px 6px calc(env(safe-area-inset-bottom) + 8px);backdrop-filter:blur(8px);z-index:9}
 nav button{background:none;border:0;color:var(--mut);font-size:11px;font-weight:600;padding:6px 0;border-radius:12px}
 nav button span{display:block;font-size:22px;margin-bottom:2px}
@@ -88,6 +85,47 @@ details.card[open] summary{margin-bottom:10px}
 .vu .lab{color:var(--mut);font-size:14px}
 .vu .num{font-size:56px;font-weight:900;color:var(--ok);line-height:1.05}
 .vu .num.neg{color:var(--bad)}
+/* vuelto compacto: todo en una pantalla */
+.vp{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px}
+.vnm{font-size:15px;font-weight:700;line-height:1.2;margin-bottom:6px;white-space:nowrap}
+.vnm small{display:block;color:var(--mut);font-weight:400;font-size:12px}
+.ctr{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.ctr button{width:50px;height:50px;border-radius:14px;border:1px solid var(--line);background:#0c0e12;color:var(--tx);font-size:26px;font-weight:700}
+.ctr button.p{background:var(--acc);color:#111;border-color:var(--acc)}
+.ctr .q{flex:1;text-align:center;font-size:26px;font-weight:800}
+.vpay{padding:12px}
+.vtot{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:8px}
+.vtot .mut{display:block;font-size:12px}
+.vtot b{font-size:30px;font-weight:800;color:var(--acc);line-height:1.1}
+.vtot b.w{color:var(--tx)}
+.bills5{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.bills5 button{height:46px;border-radius:12px;border:1px solid var(--line);background:#0c0e12;color:var(--tx);font-size:18px;font-weight:700;padding:0}
+.bills5 button.c{font-size:15px;color:var(--mut)}
+.bills5 button.s{font-size:12px;color:var(--mut);font-weight:600}
+.bills5 button.r{color:var(--bad);border-color:#5a2a2a}
+.card.vu{padding:10px 12px}
+.vu .lab{font-size:12px}
+.vu .num{font-size:48px}
+.vdar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;margin-top:6px}
+.vdar .chip{padding:7px 12px;font-size:16px;font-weight:700}
+.vdar .chip.off{font-size:13px;font-weight:600;color:var(--mut);text-decoration:line-through;padding:5px 10px}
+.vdar .mut{font-size:12px}
+#vExp{margin-top:6px;font-size:12px}
+#v-vuelto>.btn{margin-top:0;padding:14px}
+details.sub{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
+details.sub summary{list-style:none;font-weight:700;font-size:15px;display:flex;justify-content:space-between;align-items:center;color:var(--acc)}
+details.sub summary::-webkit-details-marker{display:none}
+details.sub summary::after{content:'＋';color:var(--mut);font-weight:400}
+details.sub[open] summary::after{content:'－'}
+details.sub[open] summary{margin-bottom:10px}
+.efr{display:grid;grid-template-columns:72px 1fr 84px;gap:6px;align-items:center;margin-bottom:6px}
+.efr.c{grid-template-columns:72px 1fr 1fr 84px}
+.efr input{font-size:18px;padding:9px 8px;text-align:center}
+.efl{font-weight:700;font-size:15px}
+.efs{text-align:right;color:var(--mut);font-size:14px}
+.efh{display:grid;grid-template-columns:72px 1fr 1fr 84px;gap:6px;font-size:11px;color:var(--mut);margin:10px 0 4px;text-align:center}
+.eftot{font-size:18px;font-weight:700;margin-top:10px;line-height:1.4}
+.eftot b{color:var(--acc);font-size:22px}
 /* historial */
 .hi{border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:8px;background:#0c0e12}
 .hi .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
@@ -97,38 +135,17 @@ details.card[open] summary{margin-bottom:10px}
 table{width:100%;border-collapse:collapse;font-size:14px}
 td,th{padding:7px 4px;border-bottom:1px solid var(--line);text-align:left}
 th{color:var(--mut);font-weight:600;font-size:12px}
-.pbar{position:sticky;top:env(safe-area-inset-top);z-index:8;padding:0 0 8px;background:var(--bg)}
-.pbtn{display:flex;justify-content:space-between;align-items:center;width:100%;padding:14px;border-radius:14px;border:1px solid #7a5216;background:#33240f;color:#ffd08a;font-size:16px;font-weight:600}
-#plist{max-height:62vh;overflow-y:auto;-webkit-overflow-scrolling:touch;margin-top:8px;border-radius:14px}
-.pitem{background:#0c0e12;border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:8px}
-.pitem.sel{border-color:var(--acc)}
-.ptop{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:4px}
-.pid{font-size:15px;font-weight:800;color:var(--mut)}
-.pmon{font-size:22px;font-weight:800;color:var(--warn);white-space:nowrap}
-.pacts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:10px}
 .btn.sm{padding:11px 8px;font-size:14px;margin-top:0}
 .btn.o{background:var(--warn);color:#1a1000}
 .btn.ok{background:var(--ok);color:#06140c}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{padding:10px 12px;border-radius:999px;border:1px solid var(--line);background:#0c0e12;color:var(--tx);font-size:15px}
 .chip.on{background:var(--acc);color:#111;border-color:var(--acc);font-weight:700}
-.chip.saldo{border-color:#7a5216;color:#ffd08a}
-.chip.saldo.on{background:var(--warn);color:#1a1000;border-color:var(--warn)}
-.sheet-bg{position:fixed;inset:0;background:#000b;display:none;align-items:flex-end;justify-content:center;z-index:30}
-.sheet-bg.on{display:flex}
-.sheet{background:var(--card);border-radius:20px 20px 0 0;border:1px solid var(--line);padding:16px 14px calc(env(safe-area-inset-bottom) + 20px);width:100%;max-width:560px;max-height:92vh;overflow:auto}
-.sheet h2{margin:0 0 6px;font-size:17px}
-.bdg{position:absolute;top:2px;left:calc(50% + 6px);min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--warn);color:#1a1000;font-size:11px;font-style:normal;font-weight:800;line-height:18px;display:none}
-.bdg.on{display:block}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 96px);background:var(--ok);color:#06140c;padding:10px 16px;border-radius:12px;font-weight:700;z-index:20;opacity:0;transition:.25s;pointer-events:none;max-width:90vw;text-align:center;z-index:40}
 .toast.on{opacity:1}
 </style>
 </head>
 <body>
-<header>
-  <h1 id="ttl">🍺 Barra</h1>
-  <button onclick="go('hist')">📁 Historial</button>
-</header>
 <div id="upd"></div>
 <div id="banner"></div>
 
@@ -180,30 +197,26 @@ th{color:var(--mut);font-weight:600;font-size:12px}
 
 <!-- ============ VUELTO ============ -->
 <section id="v-vuelto" class="hide">
-  <div class="pbar" id="pbarBox"><div id="pbar"></div><div id="plist" class="hide"></div></div>
-  <div class="card">
-    <div class="prod"><div class="nm">🥤 Gaseosa / Agua / Sporade<small>S/ <span class="pg"></span> c/u</small></div><button onclick="vq('g',-1)">−</button><div class="q" id="qg">0</div><button class="p" onclick="vq('g',1)">+</button></div>
-    <div class="prod" style="margin-bottom:0"><div class="nm">🍺 Cerveza<small>S/ <span class="pc"></span> c/u</small></div><button onclick="vq('c',-1)">−</button><div class="q" id="qc">0</div><button class="p" onclick="vq('c',1)">+</button></div>
+  <div class="card vp">
+    <div><div class="vnm">🥤 Gaseosa<small>agua, sporade · S/ <span class="pg"></span></small></div>
+      <div class="ctr"><button onclick="vq('g',-1)">−</button><div class="q" id="qg">0</div><button class="p" onclick="vq('g',1)">+</button></div></div>
+    <div><div class="vnm">🍺 Cerveza<small>S/ <span class="pc"></span></small></div>
+      <div class="ctr"><button onclick="vq('c',-1)">−</button><div class="q" id="qc">0</div><button class="p" onclick="vq('c',1)">+</button></div></div>
   </div>
-  <div class="card">
-    <div class="g2" style="align-items:end">
-      <div><div class="mut">A cobrar</div><div class="big" id="vTot">S/ 0</div></div>
-      <div><div class="mut">Pagó con</div><div class="big" style="color:var(--tx)" id="vPag">S/ 0</div></div>
-    </div>
-    <div id="saldoBox"></div>
-    <div style="display:flex;justify-content:space-between;align-items:center;margin:8px 0"><span class="mut">Toca lo que te da (se suma):</span><button onclick="vPagoReset()" style="background:transparent;border:1px solid #5a2a2a;color:var(--bad);border-radius:10px;padding:8px 12px;font-size:14px;font-weight:700">↺ Borrar pago</button></div>
-    <div class="bills">
-      <button onclick="vb(10)">10</button><button onclick="vb(20)">20</button><button onclick="vb(50)">50</button>
-      <button onclick="vb(100)">100</button><button onclick="vb(200)">200</button><button onclick="vb(5)">5</button>
-      <button onclick="vb(1)" style="font-size:15px;color:var(--mut)">🪙 1</button><button onclick="vb(2)" style="font-size:15px;color:var(--mut)">🪙 2</button><button onclick="vUndo()" style="font-size:15px;color:var(--mut)">⟲ Quitar último</button>
+  <div class="card vpay">
+    <div class="vtot"><div><span class="mut">A cobrar</span><b id="vTot">S/ 0</b></div><div><span class="mut">Pagó con (se suma)</span><b class="w" id="vPag">S/ 0</b></div></div>
+    <div class="bills5">
+      <button onclick="vb(5)">5</button><button onclick="vb(10)">10</button><button onclick="vb(20)">20</button><button onclick="vb(50)">50</button><button onclick="vb(100)">100</button>
+      <button onclick="vb(200)">200</button><button class="c" onclick="vb(1)">🪙1</button><button class="c" onclick="vb(2)">🪙2</button><button class="s" onclick="vUndo()">⟲ Quitar</button><button class="s r" onclick="vPagoReset()">↺ Borrar</button>
     </div>
   </div>
   <div class="card vu">
-    <div class="lab" id="vLab">VUELTO</div>
+    <div class="lab">VUELTO</div>
     <div class="num" id="vVu">S/ 0</div>
-    <div class="mut" id="vExp" style="margin-top:6px"></div>
+    <div id="vDar"></div>
+    <div class="mut" id="vExp"></div>
   </div>
-  <div id="vAcc"></div>
+  <button class="btn" onclick="vReset()">✔️ Siguiente cliente</button>
 </section>
 
 <!-- ============ CIERRE ============ -->
@@ -225,6 +238,22 @@ th{color:var(--mut);font-weight:600;font-size:12px}
   <div class="card">
     <h2>💰 La plata al final</h2>
     <div class="g2"><div><label>📱 Saldo de Yape ahora</label><input type="text" inputmode="decimal" autocomplete="off" data-k="n.fin.yape" placeholder="S/"></div><div><label>💵 Efectivo en mano (todo)</label><input type="text" inputmode="decimal" autocomplete="off" data-k="n.fin.efe" placeholder="S/"></div></div>
+    <details class="sub" id="efBox"><summary>🧮 Contar billetes y monedas</summary>
+      <div class="mut">Pon cuántos tienes de cada uno. Las monedas, en grupos de 10 (torres o filas) más las sueltas. El total pasa solo a "Efectivo en mano".</div>
+      <div class="efh" style="grid-template-columns:72px 1fr 84px"><span></span><span>Cuántos billetes</span><span></span></div>
+      <div class="efr"><span class="efl">S/ 200</span><input type="text" inputmode="numeric" autocomplete="off" data-k="n.ef.b200" placeholder="0"><span class="efs" id="efs-b200"></span></div>
+      <div class="efr"><span class="efl">S/ 100</span><input type="text" inputmode="numeric" autocomplete="off" data-k="n.ef.b100" placeholder="0"><span class="efs" id="efs-b100"></span></div>
+      <div class="efr"><span class="efl">S/ 50</span><input type="text" inputmode="numeric" autocomplete="off" data-k="n.ef.b50" placeholder="0"><span class="efs" id="efs-b50"></span></div>
+      <div class="efr"><span class="efl">S/ 20</span><input type="text" inputmode="numeric" autocomplete="off" data-k="n.ef.b20" placeholder="0"><span class="efs" id="efs-b20"></span></div>
+      <div class="efr"><span class="efl">S/ 10</span><input type="text" inputmode="numeric" autocomplete="off" data-k="n.ef.b10" placeholder="0"><span class="efs" id="efs-b10"></span></div>
+      <div class="efh"><span></span><span>Grupos de 10</span><span>Sueltas</span><span></span></div>
+      <div class="efr c"><span class="efl">🪙 S/ 5</span><input type="text" inputmode="numeric" autocomplete="off" data-k="n.ef.m5g" placeholder="0"><input type="text" inputmode="numeric" autocomplete="off" data-k="n.ef.m5s" placeholder="0"><span class="efs" id="efs-m5"></span></div>
+      <div class="efr c"><span class="efl">🪙 S/ 2</span><input type="text" inputmode="numeric" autocomplete="off" data-k="n.ef.m2g" placeholder="0"><input type="text" inputmode="numeric" autocomplete="off" data-k="n.ef.m2s" placeholder="0"><span class="efs" id="efs-m2"></span></div>
+      <div class="efr c"><span class="efl">🪙 S/ 1</span><input type="text" inputmode="numeric" autocomplete="off" data-k="n.ef.m1g" placeholder="0"><input type="text" inputmode="numeric" autocomplete="off" data-k="n.ef.m1s" placeholder="0"><span class="efs" id="efs-m1"></span></div>
+      <div class="efr" style="margin-top:10px"><span class="efl">Céntimos</span><input type="text" inputmode="decimal" autocomplete="off" data-k="n.ef.cent" placeholder="S/ 0"><span class="efs" id="efs-cent"></span></div>
+      <div class="eftot" id="efTot"></div>
+      <button class="btn r" onclick="confirmar(this,efReset)">🧹 Borrar conteo</button>
+    </details>
   </div>
   <div class="card"><h2>🧮 Cómo sale la cuenta</h2><ul class="steps" id="cierreSteps"></ul></div>
   <div id="cierreLight"></div>
@@ -232,6 +261,7 @@ th{color:var(--mut);font-weight:600;font-size:12px}
     <button class="btn" onclick="copiar($('rep').textContent)">📋 Copiar para WhatsApp</button>
     <button class="btn g" onclick="guardarNoche()">💾 Guardar noche en el historial</button>
   </div>
+  <button class="btn g" onclick="go('hist')">📁 Historial, copias y ajustes</button>
 </section>
 
 <!-- ============ AUDITORÍA ============ -->
@@ -279,6 +309,7 @@ th{color:var(--mut);font-weight:600;font-size:12px}
 
 <!-- ============ HISTORIAL ============ -->
 <section id="v-hist" class="hide">
+  <button class="btn g" style="margin:0 0 12px" onclick="go('cierre')">← Volver al Cierre</button>
   <div class="card"><h2>📈 Patrón por persona</h2><div id="patron"></div>
     <div class="mut" style="margin-top:8px"><b>Sobró</b> = lo que entregó por encima del mínimo (agua, Sporade). <b>Monto seguro</b> = cuánto más pudo sacar sin pasar a rojo. Si alguien siempre deja menos que tú (tú sueles dejar +S/20 a +S/25), ahí hay un patrón.</div></div>
   <div class="card"><h2>🗂️ Registros</h2><div id="lista"></div></div>
@@ -304,11 +335,10 @@ th{color:var(--mut);font-weight:600;font-size:12px}
 <nav>
   <button data-v="ini"><span>📦</span>Inicio</button>
   <button data-v="cena"><span>🍗</span>Cena</button>
-  <button data-v="vuelto"><span>💵</span>Vuelto<i class="bdg" id="bdgV"></i></button>
+  <button data-v="vuelto"><span>💵</span>Vuelto</button>
   <button data-v="cierre"><span>📋</span>Cierre</button>
   <button data-v="aud"><span>🕵️</span>Auditar</button>
 </nav>
-<div class="sheet-bg" id="sheetBg" onclick="if(event.target===this)cerrarSheet()"><div class="sheet" id="sheet"></div></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -322,11 +352,12 @@ const box=(c,s)=>({c:c,s:s});
 const boxT=(c,s,t)=>({c:c,s:s,t:t});
 const iniP=()=>({c:10,s:0,t:10,chk:'',paso:1,q3:'',q4:'',sin:''});
 const conteoVacio=()=>({cajas:'',bloques:[{f:'',c:''}],sueltas:''});
-const blankNoche=()=>({fecha:jornada(),ini:{cerv:iniP(),gas:iniP(),yape:'',sencillo:''},cena:{p:'',a:'',f:'propio',servida:false},fin:{cerv:box('',''),gas:box('',''),agua:'',yape:'',efe:''},mov:[],cortC:0,conteo:conteoVacio()});
+const efVacio=()=>({b200:'',b100:'',b50:'',b20:'',b10:'',m5g:'',m5s:'',m2g:'',m2s:'',m1g:'',m1s:'',cent:''});
+const blankNoche=()=>({fecha:jornada(),ini:{cerv:iniP(),gas:iniP(),yape:'',sencillo:''},cena:{p:'',a:'',f:'propio',servida:false},fin:{cerv:box('',''),gas:box('',''),agua:'',yape:'',efe:''},mov:[],cortC:0,conteo:conteoVacio(),ef:efVacio()});
 const blankAudit=()=>({nombre:'',ini:{cerv:box(10,0),gas:box(10,0)},cena:{p:'',a:'',f:'propio'},fin:{cerv:box('',''),gas:box('','')},entregado:'',mov:[],cortC:0});
 const DEF_CFG={pC:10,pG:3,verde:20,rojo:50};
 const CAJA_C=12,CAJA_G=24; /* una caja nunca cambia */
-let S={cfg:{...DEF_CFG},n:blankNoche(),a:blankAudit(),hist:[],vista:'vuelto',nDirty:false,v:null,pend:[],pendNext:1};
+let S={cfg:{...DEF_CFG},n:blankNoche(),a:blankAudit(),hist:[],vista:'vuelto',nDirty:false,v:null};
 try{const g=JSON.parse(localStorage.getItem(KEY)||'null');if(g){S=Object.assign(S,g);S.cfg=Object.assign({...DEF_CFG},g.cfg||{});}}catch(e){}
 /* migraciones de versiones anteriores */
 try{['cerv','gas'].forEach(k=>{const x=S.n.ini[k];if(x.t===undefined)x.t=10;['chk','q3','q4','sin'].forEach(f=>{if(x[f]===undefined)x[f]=''});if(!x.paso)x.paso=1});
@@ -334,7 +365,7 @@ try{['cerv','gas'].forEach(k=>{const x=S.n.ini[k];if(x.t===undefined)x.t=10;['ch
   if(S.n.cortC===undefined)S.n.cortC=0;if(S.a.cortC===undefined)S.a.cortC=0;
   delete S.n.cena.col;if(S.n.cena.servida===undefined)S.n.cena.servida=false;
   if(!S.n.conteo||!Array.isArray(S.n.conteo.bloques)||!S.n.conteo.bloques.length)S.n.conteo=conteoVacio()}catch(e){}
-try{if(!Array.isArray(S.pend))S.pend=[];if(!(S.pendNext>0))S.pendNext=1}catch(e){}
+try{delete S.pend;delete S.pendNext;if(!S.n.ef)S.n.ef=efVacio()}catch(e){}
 try{if((S.cfgV||0)<2){S.cfg.verde=20;S.cfg.rojo=50;delete S.cfg.cajaC;delete S.cfg.cajaG;S.cfgV=2}}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
@@ -384,15 +415,15 @@ function fechaTxt(f){
 const TIT={ini:'📦 Inicio',cena:'🍗 Cena',vuelto:'💵 Vuelto',cierre:'📋 Cierre',aud:'🕵️ Auditoría',hist:'📁 Historial'};
 function go(v){if(!TIT[v])v='vuelto';S.vista=v;save();
   Object.keys(TIT).forEach(k=>$('v-'+k).classList.toggle('hide',k!==v));
-  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
-  $('ttl').textContent=TIT[v];render();window.scrollTo(0,0)}
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===(v==='hist'?'cierre':v)));
+  render();window.scrollTo(0,0)}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.v));
 
 /* ================= enlazar campos ================= */
 function bindAll(){
   document.querySelectorAll('[data-k]').forEach(el=>{
     const v=getK(el.dataset.k);el.value=(v===undefined||v===null)?'':v;
-    el.oninput=()=>{setK(el.dataset.k,el.value);if(el.dataset.k.startsWith('n.'))S.nDirty=true;save();render()}
+    el.oninput=()=>{setK(el.dataset.k,el.value);if(el.dataset.k.startsWith('n.'))S.nDirty=true;if(el.dataset.k.startsWith('n.ef.'))efSync();save();render()}
   });
   document.querySelectorAll('[data-seg]').forEach(sg=>{
     const k=sg.dataset.seg;
@@ -582,14 +613,13 @@ function bannerRender(){
   h+=`<button class="btn g" onclick="bannerOff=true;bannerRender()">Seguir con esa noche</button></div>`;
   el.innerHTML=h;
 }
-function resetNoche(){S.n=blankNoche();S.nDirty=false;bannerOff=false;S.pend=[];S.pendNext=1;V.saldo=null;vSave();save();bloquesRender();render();toast('Noche nueva lista')}
+function resetNoche(){S.n=blankNoche();S.nDirty=false;bannerOff=false;V.sin=[];vSave();save();bloquesRender();render();toast('Noche nueva lista')}
 function nuevaNoche(btn){confirmar(btn,resetNoche,hasData()&&!isSaved()?'⚠️ No está guardada: toca otra vez para borrarla':'Toca otra vez para confirmar')}
 
 /* ================= vistas ================= */
 function render(){
   bannerRender();
   const v=S.vista,C=cfg();
-  badgeRender();
   const nb=document.querySelector('nav button[data-v="ini"]');if(nb)nb.classList.toggle('pend',['cerv','gas'].some(p=>S.n.ini[p].chk===''));
   if(v==='ini'){
     iniResRender();
@@ -614,105 +644,68 @@ function cenaRender(){
 
 /* ---- vuelto (se guarda en el teléfono por si la app se recarga) ---- */
 const KEYV='barra_vuelto_v1';
-let V={g:0,c:0,pago:0,pasos:[],saldo:null};
+let V={g:0,c:0,pago:0,pasos:[],sin:[]};
 try{Object.assign(V,JSON.parse(localStorage.getItem(KEYV)||'null')||S.v||{})}catch(e){}
-if(!Array.isArray(V.pasos))V.pasos=[];if(V.saldo===undefined)V.saldo=null;if(S.v){delete S.v;save()}
+if(!Array.isArray(V.pasos))V.pasos=[];if(!Array.isArray(V.sin))V.sin=[];delete V.saldo;if(S.v){delete S.v;save()}
 function vSave(){try{localStorage.setItem(KEYV,JSON.stringify(V))}catch(e){}}
 function vq(k,d){V[k]=Math.max(0,V[k]+d);vSave();vRender()}
 function vb(x){V.pago+=x;V.pasos.push(x);vSave();vRender()}
 function vUndo(){if(!V.pasos.length)return;V.pago=Math.max(0,V.pago-V.pasos.pop());vSave();vRender()}
-function vPagoReset(){V.pago=0;V.pasos=[];V.saldo=null;vSave();vRender()}
-function vReset(){V={g:0,c:0,pago:0,pasos:[],saldo:null};vSave();vRender()}
+function vPagoReset(){V.pago=0;V.pasos=[];vSave();vRender()}
+function vReset(){V={g:0,c:0,pago:0,pasos:[],sin:V.sin||[]};vSave();vRender()}
 function vRender(){
   const C=cfg(),pg=C.pG,pc=C.pC;
   document.querySelectorAll('.pg').forEach(e=>e.textContent=pg);document.querySelectorAll('.pc').forEach(e=>e.textContent=pc);
   $('qg').textContent=V.g;$('qc').textContent=V.c;
-  const k=vCalc(),tot=k.tot,vu=k.vu;
-  $('vTot').textContent=sol(tot);$('vPag').textContent=sol(k.pago);
-  $('saldoBox').innerHTML=S.pend.length?`<div class="mut" style="margin:12px 0 6px">¿Paga con el vuelto que le debes?</div><div class="chips">${S.pend.map(x=>`<button class="chip saldo${V.saldo===x.id?' on':''}" onclick="elegirSaldo(${x.id})">#${x.id} ${tagEmo(x)}${x.nota?' '+esc(cortar(x.nota)):''} · ${sol(x.monto)}</button>`).join('')}</div>`:'';
-  $('vLab').textContent=k.p?'LE SOBRA DE SU VUELTO':'VUELTO';
-  $('vVu').textContent=k.pago?(vu<0?'Falta '+sol(-vu):sol(vu)):'S/ 0';$('vVu').classList.toggle('neg',vu<0);
-  let e=[];if(V.g)e.push(`${V.g} × ${pg} = ${r2(V.g*pg)}`);if(V.c)e.push(`${V.c} × ${pc} = ${r2(V.c*pc)}`);
-  let t=e.join('  ·  ');
-  const partes=V.pasos.map(String);if(k.p)partes.push(`su vuelto #${k.p.id} (${k.p.monto})`);
-  if(partes.length>1||k.p)t+=`<br>Pagó: ${partes.join(' + ')} = ${k.pago}`;
-  if(k.pago&&tot)t+=`<br>${k.pago} − ${tot} = <b>${vu}</b>`;
-  $('vExp').innerHTML=t||'Marca lo que lleva y toca los billetes.';
-  let a='';
-  if(k.p){
-    if(!tot)a=`<div class="warn">Marca lo que lleva #${k.p.id} con los botones +.</div>`;
-    else if(vu<0)a=`<div class="warn">Su vuelto no alcanza: falta ${sol(-vu)}. Que pague la diferencia (toca el billete o moneda que te da).</div>`;
-    else if(vu===0)a=`<button class="btn ok" onclick="cerrarConSaldo()">✔ Listo: usó todo su vuelto (#${k.p.id} se cierra)</button>`;
-    else a=`<button class="btn ok" onclick="cerrarConSaldo()">✔ Le di ${sol(vu)}: cerrar #${k.p.id}</button><button class="btn o" onclick="seguirDebiendo()">📌 Le sigo debiendo ${sol(vu)}</button>`;
-    a+=`<button class="btn g" onclick="elegirSaldo(${k.p.id})">Cancelar (no usar su vuelto)</button>`;
-  }else if(k.pago&&vu>0){
-    a=`<button class="btn" onclick="vSiguiente()">✔️ Di el vuelto · siguiente</button><button class="btn o" onclick="abrirLoDebo()">📌 Lo debo (no tengo sencillo)</button>`;
-  }else{
-    if(k.pago&&vu<0)a=`<div class="warn">Falta ${sol(-vu)}: toca lo que te falta dar.</div>`;
-    a+=`<button class="btn" onclick="vSiguiente()">✔️ Siguiente cliente</button>`;
+  const tot=r2(V.g*pg+V.c*pc),vu=r2(V.pago-tot);
+  $('vTot').textContent=sol(tot);$('vPag').textContent=sol(V.pago);
+  $('vVu').textContent=V.pago?(vu<0?'Falta '+sol(-vu):sol(vu)):'S/ 0';$('vVu').classList.toggle('neg',vu<0);
+  /* cómo dar el vuelto con lo que tienes */
+  let d='';
+  if(V.pago&&vu>0&&Math.abs(vu-Math.round(vu))<1e-9){
+    const r=desglose(Math.round(vu),DENOMS.filter(x=>!V.sin.includes(x)));
+    d=r?`<div class="vdar"><span class="mut">Dale:</span>${grupos(r).map(([x,n])=>`<button class="chip" onclick="sinTog(${x})">${denTxt(x)}${n>1?' ×'+n:''}</button>`).join('')}<span class="mut">toca el que no tengas</span></div>`
+       :`<div class="vdar"><span class="mut">No se puede dar exacto con lo que tienes.</span></div>`;
+    if(V.sin.length)d+=`<div class="vdar"><span class="mut">No tienes:</span>${V.sin.slice().sort((a,b)=>b-a).map(x=>`<button class="chip off" onclick="sinTog(${x})">${denTxt(x)}</button>`).join('')}</div>`;
   }
-  $('vAcc').innerHTML=a;
-  pendRender();badgeRender();
+  $('vDar').innerHTML=d;
+  let e=[];if(V.g)e.push(`${V.g}×${pg}`);if(V.c)e.push(`${V.c}×${pc}`);
+  let t=e.length?`${e.join(' + ')} = ${tot}`:'';
+  if(V.pasos.length>1)t+=`${t?' · ':''}pagó ${V.pasos.join(' + ')} = ${V.pago}`;
+  if(V.pago&&tot)t+=` · ${V.pago} − ${tot} = <b>${vu}</b>`;
+  $('vExp').innerHTML=t||'Marca lo que lleva y toca lo que te da.';
 }
+/* ---- cómo dar el vuelto: billetes primero, pocas piezas y cuidando las monedas de S/1 ---- */
+const DENOMS=[200,100,50,20,10,5,2,1];
+const denTxt=x=>x>=10?String(x):'🪙'+x;
+/* cada pieza "cuesta" 100; una moneda de S/1 cuesta 201: solo se usa si ahorra piezas de verdad */
+const costo=d=>d===1?201:100;
+function desglose(monto,dens){
+  if(!(monto>0)||!dens.length)return null;
+  const best=new Array(monto+1).fill(Infinity);best[0]=0;
+  for(let a=1;a<=monto;a++)for(const d of dens)if(d<=a&&best[a-d]+costo(d)<best[a])best[a]=best[a-d]+costo(d);
+  if(!isFinite(best[monto]))return null;
+  const out=[];let a=monto;
+  while(a>0){for(const d of dens){if(d<=a&&best[a-d]+costo(d)===best[a]){out.push(d);a-=d;break}}}
+  return out}
+function grupos(lista){const m=new Map();lista.forEach(x=>m.set(x,(m.get(x)||0)+1));return[...m.entries()]}
+function sinTog(x){const k=V.sin.indexOf(x);if(k>=0)V.sin.splice(k,1);else V.sin.push(x);vSave();vRender()}
 
-/* ---- vueltos pendientes (no cambian el total: lo no reclamado queda en la cuenta) ---- */
-const TAGS=['🎓 Alumno/a','👓 Lentes','👴 Canoso/a'];
-let pAbierta=false,pParte=null,sh=null;
-const horaTxt=()=>{try{return new Date().toLocaleTimeString('es-PE',{hour:'numeric',minute:'2-digit'})}catch(e){return''}};
-const prodTxt=(g,c)=>[g?g+' 🥤':'',c?c+' 🍺':''].filter(Boolean).join(' + ')||'nada';
-const tagEmo=x=>(x.tags||[]).map(t=>t.split(' ')[0]).join('');
-const cortar=t=>t.length>16?t.slice(0,15)+'…':t;
-function vCalc(){const C=cfg(),tot=r2(V.g*C.pG+V.c*C.pC);let p=V.saldo!=null?S.pend.find(x=>x.id===V.saldo):null;
-  if(!p&&V.saldo!=null){V.saldo=null;vSave()}const saldo=p?p.monto:0,pago=r2(V.pago+saldo);return{tot,p,saldo,pago,vu:r2(pago-tot)}}
-function vSiguiente(msg){vReset();if(msg)toast(msg)}
-function elegirSaldo(id){V.saldo=V.saldo===id?null:id;vSave();vRender()}
-function abrirLoDebo(){const k=vCalc();sh={monto:k.vu,tot:k.tot,pago:V.pago,g:V.g,c:V.c,tags:[],parte:0,nota:''};renderSheet();$('sheetBg').classList.add('on')}
-function cerrarSheet(){$('sheetBg').classList.remove('on');sh=null}
-function tagTog(i){const t=TAGS[i],k=sh.tags.indexOf(t);if(k>=0)sh.tags.splice(k,1);else sh.tags.push(t);renderSheet()}
-function parteAdd(x){sh.parte=x===0?0:Math.min(sh.monto,sh.parte+x);renderSheet()}
-function guardarDeuda(){if(!sh)return;const debe=r2(sh.monto-sh.parte);
-  if(debe<=0){cerrarSheet();vSiguiente('Le diste todo su vuelto: no queda nada pendiente');return}
-  const id=S.pendNext++;
-  S.pend.push({id,monto:debe,orig:sh.monto,pago:sh.pago,g:sh.g,c:sh.c,tags:sh.tags.slice(),nota:(sh.nota||'').trim(),hora:horaTxt(),notas:sh.parte?['le diste '+sol(sh.parte)+' en el momento']:[]});
-  save();cerrarSheet();vReset();toast(`📌 Guardado #${id}: le debes ${sol(debe)}`)}
-function seguirDebiendo(){const k=vCalc();if(!k.p)return;k.p.notas.push(`usó ${sol(k.saldo-k.vu)} en ${prodTxt(V.g,V.c)}`);k.p.monto=k.vu;
-  const id=k.p.id;save();vReset();toast(`#${id}: ahora le debes ${sol(k.vu)}`)}
-function cerrarConSaldo(){const k=vCalc();if(!k.p)return;const id=k.p.id;S.pend=S.pend.filter(x=>x.id!==id);save();vReset();toast(`#${id} cerrado ✔`)}
-function entregado(id){S.pend=S.pend.filter(x=>x.id!==id);if(V.saldo===id){V.saldo=null;vSave()}if(pParte===id)pParte=null;save();vRender();toast(`#${id} entregado ✔`)}
-function togParte(id){pParte=pParte===id?null:id;pendRender()}
-function darParte(id,x){const p=S.pend.find(y=>y.id===id);if(!p)return;if(x>=p.monto){entregado(id);return}
-  p.monto=r2(p.monto-x);p.notas.push('le diste '+sol(x));pParte=null;save();vRender();toast(`#${id}: ahora le debes ${sol(p.monto)}`)}
-function usarSaldo(id){V.saldo=id;V.pago=0;V.pasos=[];pAbierta=false;vSave();vRender();window.scrollTo({top:0,behavior:'smooth'});toast(`Marca lo que lleva #${id}`)}
-function togPend(){pAbierta=!pAbierta;pendRender()}
-function badgeRender(){const b=$('bdgV');if(!b)return;const n=(S.pend||[]).length;b.textContent=n;b.classList.toggle('on',n>0)}
-function pendRender(){
-  const n=S.pend.length,sum=r2(S.pend.reduce((a,x)=>a+x.monto,0)),box=$('pbarBox');
-  if(!n){box.classList.add('hide');$('pbar').innerHTML='';$('plist').innerHTML='';pAbierta=false;return}
-  box.classList.remove('hide');
-  $('pbar').innerHTML=`<button class="pbtn" onclick="togPend()"><span>🧾 <b>${n}</b> ${n===1?'vuelto pendiente':'vueltos pendientes'}</span><span><b>${sol(sum)}</b> ${pAbierta?'▴':'▾'}</span></button>`;
-  const L=$('plist');if(!pAbierta){L.classList.add('hide');L.innerHTML='';return}
-  L.classList.remove('hide');
-  L.innerHTML=S.pend.map(x=>`<div class="pitem${V.saldo===x.id?' sel':''}">
-    <div class="ptop"><span class="pid">#${x.id} ${tagEmo(x)}${x.nota?` <span style="color:var(--tx)">${esc(x.nota)}</span>`:''}</span><span class="pmon">Le debes ${sol(x.monto)}</span></div>
-    <div class="mut">${(x.tags||[]).length?esc(x.tags.map(t=>t.split(' ').slice(1).join(' ')).join(', '))+' · ':''}pagó con ${sol(x.pago)} · llevó ${prodTxt(x.g,x.c)} · ${esc(x.hora||'')}${(x.notas||[]).length?'<br>'+esc(x.notas.join(' · ')):''}</div>
-    <div class="pacts"><button class="btn sm g" onclick="usarSaldo(${x.id})">🛒 Usar para comprar</button><button class="btn sm g" onclick="togParte(${x.id})">💸 Di una parte</button><button class="btn sm ok" onclick="confirmar(this,()=>entregado(${x.id}),'¿Seguro?')">✔ Entregado</button></div>
-    ${pParte===x.id?`<div class="qq">¿Cuánto le das ahora?</div><div class="chips">${[1,2,5,10,20].map(a=>`<button class="chip" onclick="darParte(${x.id},${a})">${sol(a)}</button>`).join('')}</div>`:''}
-  </div>`).join('');
-}
-function renderSheet(){if(!sh)return;const debe=r2(sh.monto-sh.parte);
-  $('sheet').innerHTML=`<h2>📌 Vuelto pendiente #${S.pendNext}</h2>
-  <div class="mut">Llevó ${prodTxt(sh.g,sh.c)} (${sol(sh.tot)}) y pagó con ${sol(sh.pago)}.</div>
-  <div class="big" style="color:var(--warn);margin-top:6px">Le debes ${sol(debe)}</div>
-  <div class="qq">¿Cómo lo reconoces? <span class="mut">(opcional)</span></div>
-  <div class="chips">${TAGS.map((t,i)=>`<button class="chip${sh.tags.includes(t)?' on':''}" onclick="tagTog(${i})">${t}</button>`).join('')}</div>
-  <input id="nota" type="text" autocomplete="off" autocapitalize="off" enterkeyhint="done" placeholder="Escribe tu seña: camisa roja, mesa 5…" value="${esc(sh.nota)}" oninput="sh.nota=this.value" onkeydown="if(event.key==='Enter'){event.preventDefault();guardarDeuda()}" style="font-size:17px;margin-top:8px">
-  <div class="qq">¿Le diste una parte ahora? <span class="mut">(opcional, se suma)</span></div>
-  <div class="chips">${[1,2,5,10,20].map(a=>`<button class="chip" onclick="parteAdd(${a})">${sol(a)}</button>`).join('')}<button class="chip" onclick="parteAdd(0)">↺ Nada</button></div>
-  ${sh.parte?`<div class="warn">Le das ${sol(sh.parte)} ahora y le quedas debiendo ${sol(debe)}.</div>`:''}
-  <button class="btn o" onclick="guardarDeuda()">📌 Guardar #${S.pendNext}</button>
-  <button class="btn g" onclick="cerrarSheet()">Cancelar</button>
-  <div class="mut" style="margin-top:10px;text-align:center">Si quieres, dile: "usted es el ${S.pendNext}".</div>`;
-}
+/* ---- contar billetes y monedas (llena "Efectivo en mano") ---- */
+const EF_B=[['b200',200],['b100',100],['b50',50],['b20',20],['b10',10]],EF_M=[['m5',5],['m2',2],['m1',1]];
+function efCalc(){const e=S.n.ef||efVacio(),sub={};let tot=0,hay=false;
+  EF_B.forEach(([k,v])=>{const n=Math.round(N(e[k]));sub[k]=n*v;tot+=n*v;if(e[k]!=='')hay=true});
+  EF_M.forEach(([k,v])=>{const n=Math.round(N(e[k+'g']))*10+Math.round(N(e[k+'s']));sub[k]=n*v;sub[k+'n']=n;tot+=n*v;if(e[k+'g']!==''||e[k+'s']!=='')hay=true});
+  sub.cent=r2(N(e.cent));tot+=sub.cent;if(e.cent!=='')hay=true;
+  return{tot:r2(tot),sub,hay}}
+function efSync(){const x=efCalc();if(!x.hay)return;S.n.fin.efe=String(x.tot);
+  const el=document.querySelector('[data-k="n.fin.efe"]');if(el&&document.activeElement!==el)el.value=S.n.fin.efe}
+function efRender(){const x=efCalc();
+  EF_B.forEach(([k])=>{const el=$('efs-'+k);if(el)el.textContent=x.sub[k]?sol(x.sub[k]):''});
+  EF_M.forEach(([k])=>{const el=$('efs-'+k);if(el)el.textContent=x.sub[k]?`${x.sub[k+'n']} = ${sol(x.sub[k])}`:''});
+  const c=$('efs-cent');if(c)c.textContent=x.sub.cent?sol(x.sub.cent):'';
+  $('efTot').innerHTML=x.hay?`Total contado: <b>${sol(x.tot)}</b><div class="mut">Ya está en "Efectivo en mano".</div>`:''}
+function efReset(){S.n.ef=efVacio();save();bindAll();render()}
 
 /* ---- cierre ---- */
 function cajasReporte(ini,fin,caja,net){
@@ -752,7 +745,7 @@ function cierreSteps(x){
 }
 function cierreRender(){
   const n=S.n,x=cierreCalc();
-  movRender('n');$('cort-n').textContent=N(S.n.cortC);
+  movRender('n');$('cort-n').textContent=N(S.n.cortC);efRender();
   $('cierreSteps').innerHTML=cierreSteps(x).map(l=>'<li>'+l+'</li>').join('');
   const lleno=n.fin.cerv.c!==''&&n.fin.gas.c!==''&&(n.fin.yape!==''||n.fin.efe!=='');
   $('cierreLight').innerHTML=lleno?`<div class="card"><h2>🧾 Mi propio control</h2>${lightHTML(x.r,'yo')}<ul class="steps">${stepsAudit(x.r,'debes').map(l=>'<li>'+l+'</li>').join('')}</ul></div>`:'';
